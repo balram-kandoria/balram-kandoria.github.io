@@ -24,12 +24,12 @@
       url: "/publication/2026-faa-ai-ml-safety-assurance"
 
 - title: "Assured-autonomy perception for DARPA LINC"
-  link: "https://www.aurora.aero/2024/07/29/advancing-adaptive-technology-for-better-vehicle-control/"
+  link: "/research/darpa-linc/"
   thumbnail: "research/linc-perception.jpg"
   thumbnail_alt: "Block diagram: camera and GPS/IMU feed a Kalman filter with variable data voting, which feeds the control-handoff logic"
   note: "At Aurora Flight Sciences, led the perception subsystem for an assured-autonomy architecture on DARPA's Learning Introspective Control program: a multi-sensor Kalman filter that detects sensor degradation and shifts trust between modalities before estimates reach the control-handoff logic. Demonstrated at Sandia National Laboratories."
   links:
-    - name: "Aurora article"
-      url: "https://www.aurora.aero/2024/07/29/advancing-adaptive-technology-for-better-vehicle-control/"
+    - name: "Details"
+      url: "/research/darpa-linc/"
     - name: "Experience"
       url: "/experience/#boeing-linc"
