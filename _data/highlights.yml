@@ -1,0 +1,35 @@
+# Research highlights shown on the home page (entry-row.html fields).
+# `link` is where the title and thumbnail point.
+
+- title: "Uncertainty-aware trajectory prediction and conflict detection for Advanced Air Mobility"
+  link: "/publication/2026-fms-kalman-filter-modeling"
+  thumbnail: "research/fms-kalman.jpg"
+  thumbnail_alt: "Predicted position with a Kalman filter uncertainty band"
+  note: "A Kalman filter model of flight management system behavior that bounds trajectory uncertainty up to two orders of magnitude faster than Monte Carlo, and its use to validate flight plans against operator-conditioned weather hazards before departure."
+  links:
+    - name: "AVIATION 2026 paper"
+      url: "/publication/2026-fms-kalman-filter-modeling"
+    - name: "SciTech 2027 paper"
+      url: "/publication/2026-weather-hazard-conflict-detection"
+
+- title: "Run-time assurance for machine learning vision in automated aerial refueling"
+  link: "/publication/2026-refueling-error-monitor-patent"
+  thumbnail: "research/refueling-monitor.jpg"
+  thumbnail_alt: "Patent drawing of a tanker refueling a receiver aircraft"
+  note: "A physics-based monitor, bounded by the flight envelope, that predicts where keypoints should appear and uses them as surrogate ground truth to score an ML vision model's confidence in real time. Granted as a U.S. patent and contributed to FAA-sponsored AI/ML assurance research."
+  links:
+    - name: "US 12,612,177"
+      url: "/publication/2026-refueling-error-monitor-patent"
+    - name: "FAA report"
+      url: "/publication/2026-faa-ai-ml-safety-assurance"
+
+- title: "Assured-autonomy perception for DARPA LINC"
+  link: "https://www.aurora.aero/2024/07/29/advancing-adaptive-technology-for-better-vehicle-control/"
+  thumbnail: "research/linc-perception.jpg"
+  thumbnail_alt: "Block diagram: camera and GPS/IMU feed a Kalman filter with variable data voting, which feeds the control-handoff logic"
+  note: "At Aurora Flight Sciences, led the perception subsystem for an assured-autonomy architecture on DARPA's Learning Introspective Control program: a multi-sensor Kalman filter that detects sensor degradation and shifts trust between modalities before estimates reach the control-handoff logic. Demonstrated at Sandia National Laboratories."
+  links:
+    - name: "Aurora article"
+      url: "https://www.aurora.aero/2024/07/29/advancing-adaptive-technology-for-better-vehicle-control/"
+    - name: "Experience"
+      url: "/experience/#boeing-linc"

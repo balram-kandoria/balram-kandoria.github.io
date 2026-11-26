@@ -1,0 +1,22 @@
+# Home-page news, newest first. `text` is Markdown.
+
+- date: "Sep 2026"
+  text: "Preprint [*Uncertainty-Aware Conflict Detection Against Operator-Conditioned Weather Hazards*](/publication/2026-weather-hazard-conflict-detection) posted to arXiv; to appear at AIAA SciTech 2027."
+
+- date: "Aug 2026"
+  text: "Continuation of my aerial-refueling run-time monitor patent published as US 2026/0242067 A1."
+
+- date: "Jul 2026"
+  text: "Patent application [*Wavelength Lidar System*](/publication/2026-wavelength-lidar-system) published (US 2026/0194661 A1)."
+
+- date: "Jun 2026"
+  text: "Presented [*Kalman Filtering Based Flight Management System Modeling for AAM Aircraft*](/publication/2026-fms-kalman-filter-modeling) at AIAA AVIATION 2026 in San Diego."
+
+- date: "Jun 2026"
+  text: "FAA final report [DOT/FAA/TC-26/2](/publication/2026-faa-ai-ml-safety-assurance) on AI/ML safety assurance published."
+
+- date: "2026"
+  text: "[U.S. Patent 12,612,177](/publication/2026-refueling-error-monitor-patent) granted: real-time error monitor for ML keypoint solutions in automated aerial refueling."
+
+- date: "Jun 2025"
+  text: "Joined SkyGrid, A Boeing Company, as an Autonomy Engineer in R&D Prototypes."

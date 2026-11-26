@@ -1,0 +1,303 @@
+# Experience timeline. Entries are sorted newest first by `sort` (YYYY-MM of the
+# start or event date), so order in this file does not matter.
+#
+# Fields
+#   id        anchor for deep links, e.g. /experience/#boeing-linc
+#   kind      work | research | education | course | talk | service | award | venture
+#             (sets the icon, color, and the "Type" filter)
+#   sort      YYYY-MM used for ordering
+#   dates     text shown on the timeline
+#   org, role, location, summary
+#   tags      topic filters: research autonomy safety ai gnc hardware business
+#   bullets   details shown when expanded (HTML allowed; site links start with "/")
+#   children  nested roles with the same fields (e.g. Boeing rotations)
+#   open      true = expanded on page load
+#   logo      file name in images/logos/ (without .png); falls back to the type icon
+#   logo_bg   marker background behind the logo (default white)
+
+# ---------------------------------------------------------------- 2026
+- id: aviation-2026
+  logo: "aiaa"
+  kind: talk
+  sort: "2026-06"
+  dates: "Jun 2026"
+  org: "AIAA AVIATION 2026 Forum"
+  role: "Paper presentation"
+  location: "San Diego, CA"
+  summary: "Presented “Kalman Filtering Based Flight Management System Modeling for AAM Aircraft.”"
+  tags: [research, autonomy]
+  bullets:
+    - 'Paper: <a href="/publication/2026-fms-kalman-filter-modeling">Kalman Filtering Based Flight Management System Modeling for AAM Aircraft</a> (AIAA 2026-4076), with A. S. Samyal.'
+
+# ---------------------------------------------------------------- 2025
+- id: sae-g34
+  logo: "sae"
+  kind: service
+  sort: "2025-07"
+  dates: "2025 – Present"
+  org: "SAE G-34 Committee, Artificial Intelligence in Aviation"
+  role: "SkyGrid representative and subcommittee lead"
+  summary: "Leading a subcommittee contributing to ARP6983 on AI in aviation."
+  tags: [safety, ai]
+
+- id: skygrid
+
+  logo: "skygrid"
+  kind: work
+  sort: "2025-06"
+  org: "SkyGrid, A Boeing Company"
+  role: "Autonomy Engineer, Research & Development (Prototypes)"
+  dates: "Jun 2025 – Present"
+  location: "Austin, TX"
+  summary: "Uncertainty-aware trajectory prediction, strategic conflict detection, and multi-agent separation for Advanced Air Mobility."
+  tags: [research, autonomy, safety]
+  open: true
+  bullets:
+    - 'Developed a Kalman filter-based uncertainty propagation method that models flight management system correction behavior through a sigmoid-blended measurement noise covariance, calibrated against ADS-B tracks and FAA-filed flight plans. It produces bounded, control-dependent uncertainty up to two orders of magnitude faster than Monte Carlo methods (<a href="/publication/2026-fms-kalman-filter-modeling">AVIATION 2026</a>).'
+    - 'Extended the method to strategic conflict detection, validating flight plans against operator-conditioned weather hazard volumes using NURBS trajectory generation and spatio-temporal mesh intersection (<a href="/publication/2026-weather-hazard-conflict-detection">SciTech 2027</a>).'
+    - 'Designed an end-to-end multi-agent separation pipeline based on safety invariance, using forward reachability analysis with zonotope over-approximation for real-time safety guarantees and multi-agent MPC for scalable conflict resolution.'
+    - 'Led an autonomous Air Traffic Management tool from concept to deployment in under six months; submitted two patent applications (pending) in Advanced Air Mobility.'
+    - 'Developed a verifiable, iterative safety process built on Behavior-Driven Development, enabling safety assessment of prototype services with minimal data exchange.'
+    - 'Represent SkyGrid on <a href="#sae-g34">SAE G-34</a> (AI in Aviation).'
+
+# ---------------------------------------------------------------- 2024
+- id: uiuc-me543
+  logo: "illinois"
+  kind: course
+  sort: "2024-09"
+  dates: "Sep 2024 – Dec 2024"
+  org: "University of Illinois Urbana-Champaign"
+  role: "ME 543: Applied Control System Design (Grade: A)"
+  summary: "Graduate controls course taken alongside full-time work."
+  tags: [gnc]
+  bullets:
+    - 'Controllability, observability, Lyapunov stability, observers, state and output feedback, multivariable control, pole placement, and optimal control (LQR).'
+
+# ---------------------------------------------------------------- 2022
+- id: boeing
+  logo: "boeing"
+  kind: work
+  sort: "2022-06"
+  org: "The Boeing Company"
+  role: "Engineering Career Fellowship Program, following a year on the 777X"
+  dates: "Jun 2022 – Jun 2025"
+  summary: "Four fellowship rotations across AI, certification and safety, assured autonomy, and GN&C, after a year on 777X flight controls."
+  tags: [autonomy, safety, ai, gnc]
+  children:
+    - id: boeing-fa18
+      logo: "boeing"
+      kind: work
+      role: "GN&C Engineer, Air Dominance"
+      org: "Boeing Defense, Space & Security"
+      dates: "Jan 2025 – Jun 2025"
+      summary: "F/A-18 control law changes and AGCAS unit testing."
+      tags: [gnc]
+      bullets:
+        - 'Developed F/A-18 control law changes from U.S. Navy problem reports and validated flight software in the Manned Flight Hardware Simulator for flight test.'
+        - 'Built MATLAB/Simulink unit tests for the F-15-based Automatic Ground Collision Avoidance System (AGCAS).'
+    - id: boeing-linc
+      logo: "aurora"
+      kind: work
+      role: "Lead Perception Design Engineer, DARPA LINC"
+      org: "Aurora Flight Sciences"
+      dates: "Jul 2024 – Dec 2024"
+      summary: "Perception subsystem for an assured-autonomy architecture on autonomous marine docking."
+      tags: [autonomy, research, gnc]
+      bullets:
+        - 'Led design of the perception subsystem for an assured-autonomy architecture providing human-adaptive control under system failures for autonomous marine docking (<a href="https://www.aurora.aero/2024/07/29/advancing-adaptive-technology-for-better-vehicle-control/">program overview</a>).'
+        - 'Built a multi-sensor Kalman filter fusing camera and GPS/IMU measurements with a variable data-voting architecture that detects sensor degradation and shifts trust between modalities, preventing faulty state estimates from reaching the control-handoff logic.'
+        - 'Demonstrated the subsystem at a customer demonstration at Sandia National Laboratories; collaborated with MIT''s Aerospace Controls Laboratory and Marine Autonomy Lab (PavLab).'
+        - 'Implemented and refined LQR, MRAC, and adaptive OBLTR controllers on test vehicles for underway replenishment (UNREP) docking scenarios.'
+    - id: boeing-cert
+      logo: "boeing"
+      kind: work
+      role: "AI Certification & Safety"
+      org: "Global Safety & Regulatory Affairs (Autonomous Systems)"
+      dates: "Jan 2024 – Jul 2024"
+      summary: "Led STPA for a Level 2 AI auto-taxi certification demonstration with EASA."
+      tags: [safety, ai]
+      bullets:
+        - 'Led the STPA workstream for Boeing''s Innovation Partnership Contract with EASA to demonstrate certification of a Level 2 AI auto-taxi function and identify regulatory gaps.'
+        - 'Applied STPA to the auto-taxi system and compared it against an existing FHA. STPA uncovered hazards the FHA missed (e.g., disengagement refusal), and the FHA found failures STPA did not, showing that neither method is sufficient alone for learned systems. Published in <a href="/publication/2024-easa-ai-concept-paper">EASA''s AI Concept Paper</a> as a recommended means of compliance.'
+        - 'Developed Autonomous Continued Safe Flight & Landing requirements with Aurora Flight Sciences; performed a State of Design certification feasibility analysis for Wisk.'
+        - 'Co-invented a dual-beam lidar method for aircraft taxiing (<a href="/publication/2026-wavelength-lidar-system">US 2026/0194661 A1</a>).'
+    - id: boeing-ai
+      logo: "boeing"
+      kind: work
+      role: "AI Technologies"
+      org: "Boeing Defense, Space & Security"
+      dates: "Jul 2023 – Dec 2023"
+      summary: "Run-time monitor for an ML vision model in automated aerial refueling (granted patent)."
+      tags: [ai, safety, research]
+      bullets:
+        - 'Identified that design-time ML performance metrics depend on ground truth and therefore provide no assurance during operation. Proposed a physics-based run-time monitor, bounded by the aircraft flight envelope, that predicts one-step-ahead reachable keypoint positions as surrogate ground truth, enabling real-time confidence evaluation of an ML vision model for automated aerial refueling. Integrated into the program safety stack and granted as <a href="/publication/2026-refueling-error-monitor-patent">U.S. Patent 12,612,177</a>; contributed to <a href="/publication/2026-faa-ai-ml-safety-assurance">FAA-sponsored AI/ML assurance research</a>.'
+        - 'Developed ML robustness metrics for certification with Boeing Research & Technology and academic partners, integrated into an automated CI/CD pipeline.'
+    - id: boeing-777x
+      logo: "boeing"
+      kind: work
+      role: "GNC Engineer, Primary Flight Functions"
+      org: "Boeing Commercial Airplanes (777X-9, 777-8F)"
+      dates: "Jun 2022 – Jun 2023"
+      summary: "Flight control requirements verification and safety analysis."
+      tags: [gnc, safety]
+      bullets:
+        - 'Verified flight control requirements and performed safety analyses (FTA, FMEA); served as team safety focal, developing automated safety-analysis tooling.'
+        - 'Recognized for developing team tools and proposing upgrades to the safety process.'
+
+- id: rebel1
+
+  logo: "rbl1"
+  kind: venture
+  sort: "2022-02"
+  dates: "2022"
+  org: "Rebel 1 Ventures"
+  role: "Fellowship finalist · Investment thesis selected top 4 of 40"
+  summary: "Industry report and investment thesis on peer-to-peer augmented reality, selected as one of the top 4 theses in a finalist cohort of 40."
+  tags: [business]
+  bullets:
+    - 'Wrote an industry report on the emerging metaverse industry for the fellowship''s preliminary round: AR/VR technology, blockchain implications, software integration, adoption indicators, projected market value, and key investors.'
+    - 'Selected for the finalist round, a cohort of 40.'
+    - 'My investment thesis on the peer-to-peer augmented reality space, which lacked dedicated coverage in market reports, was selected as one of the top 4 in the cohort.'
+    - 'More: <a href="/projects/metaverse-investment-thesis/">project write-up</a>.'
+
+- id: bd
+
+  logo: "bd"
+  kind: work
+  sort: "2022-01"
+  org: "Becton Dickinson"
+  role: "Test Equipment Development Technician"
+  dates: "Jan 2022 – Apr 2022"
+  location: "Brea, CA"
+  summary: "Designed and prototyped medical device test stands."
+  tags: [hardware]
+  bullets:
+    - 'Designed medical device test equipment in SolidWorks and LabVIEW from test requirements, rapidly prototyped and integrated test stands, and wrote lab equipment safety guidelines.'
+
+# ---------------------------------------------------------------- 2021
+- id: omanson
+  kind: work
+  sort: "2021-08"
+  org: "Omanson Precision Engineering"
+  role: "Quality Control Intern, then Quality Control Technician"
+  dates: "Aug 2021 – Nov 2021"
+  location: "Chino Hills, CA"
+  summary: "Precision inspection of aerospace parts with CMM and FARO Arm."
+  tags: [hardware]
+  bullets:
+    - 'Translated 3-view drawings into dimensions and tolerances on AS9102 inspection forms, inspected parts with a FARO Arm and an LK-G90C CMM using CAM2 and PC-DMIS, and verified drawing dimensions against CATIA models.'
+
+- id: harvard-python
+
+  logo: "harvard"
+  kind: course
+  sort: "2021-06"
+  dates: "Jun 2021 – Aug 2021"
+  org: "Harvard University"
+  role: "Introduction to Python (Grade: A)"
+  summary: "Strengthened my programming foundation after graduating."
+
+- id: deans-list
+
+  logo: "ucdavis"
+
+  logo_bg: "#022851"
+  kind: award
+  sort: "2021-01"
+  dates: "2020 – 2021"
+  org: "University of California, Davis"
+  role: "Dean's Honor List, College of Engineering"
+  summary: "Spring 2020, Fall 2020, and Winter 2021."
+
+# ---------------------------------------------------------------- 2020
+- id: urc-2020
+  logo: "ucdavis"
+  logo_bg: "#022851"
+  kind: talk
+  sort: "2020-05"
+  dates: "May 2020"
+  org: "31st Annual Undergraduate Research Conference, UC Davis"
+  role: "Poster (co-presenter): “Lunar Emulated Hopper Platform”"
+  summary: "Sponsored by the NASA BIG Idea Challenge."
+  tags: [research, hardware]
+  bullets:
+    - 'Poster: Development of a Novel Propulsive Lunar Mobility and Gravity Emulating Platform (A. Bhalla-Levine, B. Kandoria, C. Cohoon). See the <a href="/projects/lunar-mobility-platform/">project page</a>.'
+
+# ---------------------------------------------------------------- 2019
+- id: ucd-research
+  logo: "ucdavis"
+  logo_bg: "#022851"
+  kind: research
+  sort: "2019-06"
+  dates: "Jun 2019 – Jun 2020"
+  org: "University of California, Davis"
+  role: "Undergraduate Research Assistant, Material Stress Research"
+  location: "Davis, CA"
+  summary: "Fatigue, fracture, and residual stress research in mechanical and aerospace engineering."
+  tags: [research, hardware]
+  bullets:
+    - 'Supported research in fatigue and fracture, residual stress measurement, and laser shock peening; built CAD models from 3-D scans and applied strain gauges.'
+
+- id: ucd-adcs
+
+  logo: "ucdavis"
+
+  logo_bg: "#022851"
+  kind: research
+  sort: "2019-06"
+  dates: "Jun 2019 – Jun 2021"
+  org: "Space and Satellite Systems Club, UC Davis"
+  role: "Vice President, ADCS Sun Sensors"
+  summary: "Attitude-determination sun sensors for a NASA BIG Idea Challenge lunar hopper."
+  tags: [research, hardware, gnc]
+  bullets:
+    - 'Worked with the team to develop an algorithm that determines the vector to a light source for attitude determination.'
+    - 'Designed a pyramid mount for the photodiodes and ran lab experiments to measure the accuracy of the computed light vector.'
+    - 'Part of the <a href="/projects/lunar-mobility-platform/">Lunar Emulated Hopper Platform</a>.'
+
+# ---------------------------------------------------------------- 2018
+- id: aiaa-ucd
+  logo: "aiaa"
+  kind: service
+  sort: "2018-09"
+  dates: "2018 – 2021"
+  org: "AIAA UC Davis Student Chapter"
+  role: "Chair (2020 – 2021), Officer (2018 – 2021)"
+  summary: "Doubled the chapter's event output and rebuilt ties with the AIAA Sacramento Section."
+  bullets:
+    - 'Instituted a requirement for each officer to plan at least one event per quarter, doubling event output and increasing sponsors.'
+    - 'Reached out to the AIAA Sacramento Section to rebuild the relationship, improving the chapter''s input on regional decisions and its benefit from events.'
+
+# ---------------------------------------------------------------- 2016
+- id: ucd-degree
+  logo: "ucdavis"
+  logo_bg: "#022851"
+  kind: education
+  sort: "2016-09"
+  org: "University of California, Davis"
+  role: "B.S. Aerospace Science and Engineering; B.S. Mechanical Engineering; minor in Technology Management"
+  dates: "Sep 2016 – Jun 2021"
+  location: "Davis, CA"
+  summary: "Dual B.S. degrees in aerospace and mechanical engineering."
+  tags: [research]
+  bullets:
+    - 'Senior capstone: <a href="/projects/capstone-delivery-drone/">autonomous delivery drone</a>; led aerodynamic analysis and sizing.'
+    - 'Coursework projects include <a href="/projects/propeller-design/">BEM propeller design</a> and <a href="/projects/satellite-fea/">satellite finite element analysis</a>; the <a href="/projects/spirit-airlines-case-study/">Spirit Airlines case study</a> was for the Technology Management minor.'
+
+- id: hsf
+
+  logo: "hsf"
+  kind: award
+  sort: "2016-06"
+  dates: "Jun 2016"
+  org: "Hispanic Scholarship Fund"
+  role: "Scholarship recipient"
+
+- id: elks
+
+  logo: "elks"
+  kind: award
+  sort: "2016-06"
+  dates: "Jun 2016"
+  org: "Elks Lodge"
+  role: "Most Valuable Student Award"

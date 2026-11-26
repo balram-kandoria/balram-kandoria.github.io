@@ -1,0 +1,24 @@
+---
+layout: archive
+title: "Research"
+permalink: /publications/
+author_profile: true
+redirect_from:
+  - /research/
+---
+
+{% include base_path %}
+
+<p>Peer-reviewed papers, contributions to aviation safety guidance, and patents. A full list with citation data is on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
+
+{% for category in site.publication_category %}
+  {% assign items = site.publications | where: "category", category[0] | sort: "date" | reverse %}
+  {% if items.size > 0 %}
+  <h2>{{ category[1].title }}</h2>
+  <div class="entry-list">
+    {% for post in items %}
+      {% include entry-row.html entry=post %}
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}

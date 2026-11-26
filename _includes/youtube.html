@@ -1,0 +1,4 @@
+{% comment %} Responsive YouTube embed. Usage: {% include youtube.html id="VIDEO_ID" title="..." %} {% endcomment %}
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ include.id }}" title="{{ include.title | default: 'Video' | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>

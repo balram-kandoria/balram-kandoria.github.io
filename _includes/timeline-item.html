@@ -1,0 +1,50 @@
+{% comment %}
+  One node on the experience timeline. Usage:
+  {% include timeline-item.html item=entry labels=page.filters kinds=page.kinds sub=false %}
+  Child roles (item.children) are rendered as a nested branch inside the card.
+  Entries without bullets or children render as a static (non-expandable) card.
+{% endcomment %}
+{% include base_path %}
+{% assign it = include.item %}
+{% assign kind = it.kind | default: "work" %}
+{% assign kinfo = include.kinds | where: "key", kind | first %}
+{% assign tagstr = it.tags | join: " " %}
+{% assign childtags = "" %}{% for c in it.children %}{% assign ct = c.tags | join: " " %}{% assign childtags = childtags | append: " " | append: ct %}{% endfor %}
+{% if it.bullets or it.children %}{% assign expandable = true %}{% else %}{% assign expandable = false %}{% endif %}
+<li class="tl__item tl__item--{{ kind }}{% if include.sub %} tl__item--sub{% endif %}" id="{{ it.id }}" data-tags="type-{{ kind }} {{ tagstr }}{{ childtags }}">
+  <div class="tl__date">{{ it.dates }}</div>
+  {% if it.logo %}<div class="tl__marker tl__marker--logo" aria-hidden="true"{% if it.logo_bg %} style="background:{{ it.logo_bg }}"{% endif %}><img src="{{ it.logo | prepend: '/images/logos/' | append: '.png' | prepend: base_path }}" alt="" loading="lazy"></div>
+  {% else %}<div class="tl__marker" aria-hidden="true">{% unless include.sub %}<i class="fas fa-{{ kinfo.icon | default: 'briefcase' }}"></i>{% endunless %}</div>{% endif %}
+  {% if expandable %}<details class="tl__card"{% if it.open or it.children %} open{% endif %}><summary>{% else %}<div class="tl__card tl__card--static"><div class="tl__head">{% endif %}
+      <span class="tl__dates-inline">{{ it.dates }}{% if it.location %} · {{ it.location }}{% endif %}</span>
+      {% if kind != "work" and kinfo.label %}<span class="tl__kind">{{ kinfo.label }}</span>{% endif %}
+      {% if include.sub %}
+        <span class="tl__title">{{ it.role }}</span>
+        <span class="tl__subtitle">{{ it.org }}</span>
+      {% else %}
+        <span class="tl__title">{{ it.org }}</span>
+        <span class="tl__subtitle">{{ it.role }}{% if it.location %}<span class="tl__loc"> · {{ it.location }}</span>{% endif %}</span>
+      {% endif %}
+      {% if it.summary %}<span class="tl__summary">{{ it.summary }}</span>{% endif %}
+      {% if it.tags %}<span class="tl__tags">{% for t in it.tags %}{% assign lab = include.labels | where: "key", t | first %}<span class="tl__tag">{{ lab.label | default: t }}</span>{% endfor %}</span>{% endif %}
+  {% if expandable %}
+      <span class="tl__toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="tl__body">
+      {% if it.bullets %}
+      <ul>
+        {% for b in it.bullets %}<li>{{ b | replace: 'href="/', 'href="__BASE__/' | replace: '__BASE__', base_path }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if it.children %}
+      <ol class="tl tl--sub">
+        {% for c in it.children %}{% include timeline-item.html item=c labels=include.labels kinds=include.kinds sub=true %}{% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+  </details>
+  {% else %}
+    </div>
+  </div>
+  {% endif %}
+</li>

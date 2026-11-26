@@ -1,0 +1,29 @@
+{% comment %}
+  One research entry or highlight: thumbnail on the left, text on the right.
+  Usage: {% include entry-row.html entry=post %}
+  Fields read from the entry: title, url (or link), thumbnail, authors, venue,
+  note, excerpt (shown only when include.show_excerpt), links [{name, url}].
+{% endcomment %}
+{% include base_path %}
+{% assign e = include.entry %}
+{% assign target = e.link | default: e.url | default: "" %}
+{% if target contains "://" %}{% assign href = target %}{% else %}{% assign href = target | prepend: base_path %}{% endif %}
+<div class="entry-row">
+  {% if e.thumbnail %}
+  <div class="entry-row__thumb">
+    <a href="{{ href }}"><img src="{{ e.thumbnail | prepend: '/images/' | prepend: base_path }}" alt="{{ e.thumbnail_alt | default: e.title | escape }}" loading="lazy"></a>
+  </div>
+  {% endif %}
+  <div class="entry-row__body">
+    <h3 class="entry-row__title"><a href="{{ href }}">{{ e.title }}</a></h3>
+    {% if e.authors %}<p class="entry-row__authors">{{ e.authors }}</p>{% endif %}
+    {% if e.venue %}<p class="entry-row__venue">{{ e.venue }}</p>{% endif %}
+    {% if e.note %}<p class="entry-row__note">{{ e.note }}</p>{% endif %}
+    {% if include.show_excerpt and e.excerpt %}<div>{{ e.excerpt | markdownify }}</div>{% endif %}
+    {% if e.links %}
+    <div class="entry-links">
+      {% for l in e.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ base_path }}{{ l.url }}{% endif %}">{{ l.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
