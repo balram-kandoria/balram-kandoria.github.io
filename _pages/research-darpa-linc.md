@@ -24,6 +24,9 @@ I led the design of the **perception subsystem** for this assured-autonomy archi
 
 ## On the water
 
+{% include youtube.html id="s9f7VvJYl6A" title="Machine Learning-Enabled Safety Control Tested on the Charles River (DARPAtv)" %}
+<p class="entry-row__note">Video: DARPAtv, <a href="https://www.youtube.com/watch?v=s9f7VvJYl6A">Machine Learning-Enabled Safety Control Tested on the Charles River – Adapting to the Unexpected</a> (Apr 2025).</p>
+
 <div class="figure-row">
   <figure><img src="{{ '/images/research/linc-on-water.jpg' | relative_url }}" alt="Twin-hulled uncrewed surface vessel on the Charles River with the Boston skyline behind it"><figcaption>The WAM-V test vehicle on the Charles River</figcaption></figure>
   <figure><img src="{{ '/images/research/linc-sunset.jpg' | relative_url }}" alt="Test vehicle on the river near a dock in low sun"><figcaption>Late-day testing</figcaption></figure>
