@@ -22,6 +22,14 @@ I led the design of the **perception subsystem** for this assured-autonomy archi
 - **Demonstration.** Demonstrated the subsystem at a customer demonstration at Sandia National Laboratories, working with MIT's Aerospace Controls Laboratory and Marine Autonomy Lab (PavLab).
 - **Control.** Implemented and refined LQR, MRAC, and adaptive OBLTR controllers on the test vehicles for UNREP docking scenarios.
 
+## On the water
+
+<div class="figure-row">
+  <figure><img src="{{ '/images/research/linc-on-water.jpg' | relative_url }}" alt="Twin-hulled uncrewed surface vessel on the Charles River with the Boston skyline behind it"><figcaption>The WAM-V test vehicle on the Charles River</figcaption></figure>
+  <figure><img src="{{ '/images/research/linc-sunset.jpg' | relative_url }}" alt="Test vehicle on the river near a dock in low sun"><figcaption>Late-day testing</figcaption></figure>
+  <figure><img src="{{ '/images/research/linc-night.jpg' | relative_url }}" alt="View over the dock and river toward the Boston skyline at night"><figcaption>The dock at night</figcaption></figure>
+</div>
+
 ## Why it matters
 
 An adaptive controller is only as trustworthy as the state estimate it acts on. If a camera is blinded or a GPS signal degrades, a naive filter passes the error straight into the controller and into any decision to hand control back to a human. Detecting degradation inside the estimator, and shifting weight to the healthy sensors, keeps the rest of the assured-autonomy stack working from estimates it can trust. The same theme runs through my [run-time monitor for ML vision]({{ base_path }}/publication/2026-refueling-error-monitor-patent) and my [uncertainty-aware trajectory prediction]({{ base_path }}/publication/2026-fms-kalman-filter-modeling) work.
