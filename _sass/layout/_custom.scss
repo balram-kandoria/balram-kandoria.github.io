@@ -277,10 +277,12 @@ html[data-theme="dark"] {
 
   figure {
     margin: 0;
+    align-content: flex-start; // keep captions directly under their images
   }
 
   img {
     width: 100%;
+    margin-bottom: 0.4em;
     border: 1px solid var(--global-border-color);
     border-radius: $border-radius;
     background: #fff;
